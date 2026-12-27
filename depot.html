@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déposer un travail</title>
+<meta name="description" content="Envoyer un travail à votre enseignant d'informatique.">
+<link rel="icon" href="icons/icon.ico">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-lire" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"/></symbol><symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 4v11m-5-4.500 5 5 5-5M4.500 20h15"/></symbol><symbol id="i-exo" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19 4 20zM14 6.500 17.500 10"/></symbol><symbol id="i-envoi" viewBox="0 0 24 24"><path d="M12 16V5M7 9.500l5-5 5 5M4.500 15v4.500h15V15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></symbol><symbol id="i-gauche" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-droite" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete large">
+  <a class="marque" href="index.html">Pr. Ouajbir</a>
+  <nav id="nav" aria-label="Menu principal">
+    <a href="index.html">Accueil</a>
+    <a href="cours.html">Cours</a>
+    <a href="service.html">Projets</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <button class="rond" id="theme" type="button"><svg class="ico" aria-hidden="true"><use href="#i-theme"/></svg></button>
+  <button class="rond" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+<main id="contenu">
+<section class="bande menthe large plein"><header class="titre"><h1>Déposer un travail</h1></header>
+  <ol class="etapes" id="etapes" hidden><li>Identification</li><li>Fichier</li><li>Confirmation</li></ol>
+  <div class="boite">
+    <div id="attente"><p>Connexion au service…</p></div>
+    <div id="ferme" hidden><h2 tabindex="-1">Dépôt fermé</h2><p id="ferme-texte"></p><p style="margin-top:20px"><a class="bouton" href="cours.html">Voir les cours</a></p></div>
+    <div id="identite" hidden><h2 tabindex="-1">Identifiez-vous</h2><p>Utilisez l'étiquette remise par votre enseignant.</p>
+      <form id="form-identite"><label class="champ" for="code">Code élève</label><input id="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="TC2026001">
+      <label class="champ" for="secret">Secret<small>6 caractères. Ne le communiquez à personne.</small></label><input id="secret" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6">
+      <p class="erreur" id="erreur-identite" role="alert" hidden></p><button class="bouton" id="valider">Continuer</button></form></div>
+    <div id="travail" hidden><h2 tabindex="-1">Choisissez votre travail</h2><div class="identite-ligne"><span id="bonjour"></span><button class="lien sortir" type="button">Ce n'est pas moi</button></div>
+      <form id="form-travail"><fieldset id="champs"><div id="activites" role="radiogroup" aria-label="Travail à rendre"></div>
+      <div class="zone" id="zone-fichier"><input type="file" id="fichier" aria-describedby="aide-fichier" aria-label="Choisir un fichier"><b>Choisir un fichier</b><small id="aide-fichier"></small><p id="nom-fichier"></p></div>
+      <p class="erreur" id="erreur-travail" role="alert" hidden></p><button class="bouton" id="envoyer" disabled><svg class="ico" aria-hidden="true"><use href="#i-envoi"/></svg>Envoyer mon travail</button></fieldset>
+      <div id="progression" hidden><div><span id="message" role="status"></span><span id="pourcent"></span></div><progress id="barre" max="100" value="0" aria-label="Progression de l'envoi"></progress><p style="margin-top:8px">Gardez cette page ouverte jusqu'à la confirmation.</p></div></form></div>
+    <div id="recu" hidden><img src="images/web/dessin-rendre.svg" alt="" width="240" height="160"><h2 tabindex="-1">Votre travail est bien arrivé</h2><p>Notez le numéro de reçu ou faites une capture d'écran.</p>
+      <dl class="recu"><div><dt>Travail</dt><dd id="r-travail"></dd></div><div><dt>Fichier</dt><dd id="r-fichier"></dd></div><div><dt>Date</dt><dd id="r-date"></dd></div><div><dt>Reçu</dt><dd id="r-numero"></dd></div></dl>
+      <div class="suite"><button class="bouton sortir" type="button">Terminer</button><a class="bouton clair" href="cours.html">Voir les cours</a></div></div>
+  </div></section>
+</main>
+<footer class="pied large"><span>Elhoussaine Ouajbir, enseignant d'informatique</span><span>© 2021-2026</span></footer>
+<script src="data/service.js"></script>
+<script src="js/service.js"></script>
+<script src="js/depot.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
