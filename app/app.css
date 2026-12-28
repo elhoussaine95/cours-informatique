@@ -1,0 +1,31 @@
+/* Application mobile : s'ajoute à css/site.css (couleurs, boutons, formulaire de dépôt). */
+html{scroll-behavior:auto;-webkit-tap-highlight-color:transparent}
+body{background:var(--menthe);min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+main{display:block;width:100%;max-width:640px;margin:0 auto;padding:18px 14px 28px}
+h1{font-size:30px;margin:4px 4px 0}
+.barre{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;background:#117562;color:#fff;padding:calc(6px + env(safe-area-inset-top)) 8px 6px 18px}
+.barre strong{font-size:19px;margin-right:auto}.barre .rond:hover{background:rgb(255 255 255/.15)}
+.installer{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:0;border-radius:99px;background:#ffb52e;color:#17423a;font:700 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.bandeau{background:#ffe3ac;color:#4c3500;padding:10px 18px;font-size:15px;font-weight:700}
+.annonce{margin:6px 4px 16px;font-size:15px;color:var(--doux)}
+.onglets{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--fond);box-shadow:0 -1px 0 var(--trait),0 -8px 20px rgb(15 80 66/.08);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.onglets a{display:grid;justify-items:center;gap:2px;padding:5px;font-size:14px;font-weight:700;text-decoration:none;color:var(--doux)}
+.onglets .ico{width:60px;height:30px;padding:3px 0;border-radius:99px}.onglets [aria-current]{color:var(--titre)}.onglets [aria-current] .ico{background:var(--menthe)}
+/* Travaux à rendre */
+#a-rendre:empty{display:none}#a-rendre{background:light-dark(#17423a,#0a1a17);color:#e6f4f0;border-radius:20px;padding:16px;margin-bottom:22px}
+#a-rendre h2{font-size:20px;color:#fff;margin-bottom:4px}#a-rendre a{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none;border-top:1px solid rgb(255 255 255/.18)}#a-rendre h2+a{border:0}
+#a-rendre a>span{flex:1}#a-rendre b{display:block;color:#fff;font-size:17px;line-height:1.3}#a-rendre small{font-size:14px}#a-rendre em{font-style:normal;font-weight:700;font-size:15px;background:#ffb52e;color:#17423a;padding:8px 16px;border-radius:99px}
+/* Modules */
+.mod{background:var(--carte);border-radius:20px;margin-bottom:12px;box-shadow:0 6px 18px rgb(15 80 66/.08)}
+.mod>summary{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:12px 14px 12px 10px;list-style:none;border-radius:20px}.mod>summary::-webkit-details-marker{display:none}
+.mod>summary img{width:76px}.mod>summary small{color:var(--doux);font-size:14px;font-weight:400;display:block}.mod>summary b{color:var(--titre);font-size:18px;line-height:1.25;display:block}
+.mod>summary>.ico{transition:transform .2s;transform:rotate(90deg);color:var(--titre)}.mod[open]>summary>.ico{transform:rotate(-90deg)}
+.mod>div{padding:0 16px 8px}
+.lec{border-top:1px solid var(--trait);padding:14px 0 6px}.lec h3{font-size:17px;color:var(--encre)}.lec p{font-size:14px;color:var(--doux)}
+.lec nav{display:flex;flex-wrap:wrap;gap:0 18px}.lec a,.lec span{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:700;font-size:15px;color:var(--titre);text-decoration:none}.lec span{color:var(--doux);font-weight:400}
+.trav{border-top:1px solid var(--trait);padding:14px 0}.trav .haut{display:flex;justify-content:space-between;gap:10px;align-items:center}.trav h3{font-size:17px}.trav p{font-size:14px;color:var(--doux)}.trav .bouton{width:100%;margin-top:6px}
+.aide-ios{font-size:15px;color:var(--doux);margin:18px 4px 0}
+/* Dépôt */
+#vue-depot h1{text-align:center;margin-bottom:16px}#vue-depot .etapes{gap:6px 14px;margin-bottom:16px;font-size:14px}#vue-depot .etapes li{gap:5px}#vue-depot .etapes li::before{width:26px;height:26px;font-size:14px}
+.boite{padding:22px 18px;border-radius:20px}.boite h2{font-size:23px}
+@media(max-width:370px){#vue-depot .etapes{font-size:13px;gap:4px 9px}}

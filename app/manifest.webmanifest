@@ -1,0 +1,19 @@
+{
+  "name": "Informatique Tronc Commun",
+  "short_name": "Informatique TC",
+  "description": "Cours d'informatique et dépôt des travaux.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#cbe9e0",
+  "theme_color": "#117562",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Déposer un travail", "url": "./#depot", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }]
+}

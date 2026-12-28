@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const e = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
   const FERME = 'Le dépôt des travaux est actuellement fermé.';
-  const voulue = new URLSearchParams(location.search).get('activite');
+  let voulue = new URLSearchParams(location.search).get('activite');
   const limite = a => a.limite ? `Avant la fin du ${new Date(a.limite).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Casablanca' })}` : 'Sans date limite';
   const poids = o => o < 1048576 ? `${Math.max(1, Math.round(o / 1024))} Ko` : `${(o / 1048576).toFixed(1).replace('.', ',')} Mo`;
   let session = null, fichier = null, cle = '', enCours = false;
@@ -74,7 +74,10 @@
     }
     enCours = false; $('champs').disabled = false; $('progression').hidden = true;
   });
+  // L'application mobile indique ainsi le travail choisi dans l'onglet Cours.
+  addEventListener('travail-choisi', ev => { voulue = ev.detail; if (session && !enCours && !fichier) { afficherActivites(); montrer('travail'); } });
   document.querySelectorAll('.sortir').forEach(b => b.addEventListener('click', sortir));
+  Depot.occupe = () => enCours || !!session;
   addEventListener('beforeunload', ev => { if (enCours) ev.preventDefault(); });
 
   if (!Depot.installe) ferme(FERME);

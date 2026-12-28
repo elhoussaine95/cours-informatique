@@ -2,6 +2,10 @@
 {
   const $ = id => document.getElementById(id);
   const e = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+  // Si l'enseignant a déjà numéroté ses lignes, on n'ajoute pas de seconds numéros.
+  const consignes = l => l.some(c => /^(\d+\s*[.):-]|exercice\b)/i.test(c))
+    ? `<ul class="consignes">${l.map(c => `<li${/^exercice\b/i.test(c) ? ' class="partie"' : ''}>${e(c)}</li>`).join('')}</ul>`
+    : `<ol>${l.map(c => `<li>${e(c)}</li>`).join('')}</ol>`;
   const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const FERME = 'Le dépôt des travaux est actuellement fermé.', dehors = 'target="_blank" rel="noopener"';
   const voir = id => `href="https://drive.google.com/file/d/${e(id)}/view" ${dehors}`;
@@ -16,7 +20,7 @@
 
   const tp = a => `<section class="tp" id="${e(a.id)}"><div class="haut"><h4>${e(a.titre)}</h4><span class="etat${a.ouvert ? ' ouvert' : ''}">${a.ouvert ? 'Ouvert' : 'Fermé'}</span></div>
     <p>${e(a.classes.join(', '))}</p><p>${limite(a)}</p>
-    ${a.consignes.length ? `<details><summary>Consignes</summary><ol>${a.consignes.map(c => `<li>${e(c)}</li>`).join('')}</ol></details>` : ''}
+    ${a.consignes.length ? `<details><summary>Consignes</summary>${consignes(a.consignes)}</details>` : ''}
     ${a.ouvert ? `<a class="bouton" href="depot.html?activite=${encodeURIComponent(a.id)}">${ico('envoi')}Déposer un travail</a>` : `<button class="bouton" type="button" disabled>${ico('envoi')}Déposer un travail</button><p>${FERME}</p>`}</section>`;
 
   $('annonce').innerHTML = COURS.annonce ? `<b>Annonce.</b> ${e(COURS.annonce)}` : '';
